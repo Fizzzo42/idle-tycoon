@@ -1,0 +1,57 @@
+# secrets / credentials
+ADMIN_SECRET.txt
+RELAY_SECRET.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+cookies*
+wrangler-auth*
+session.json
+
+# deps / build / caches
+node_modules/
+dist/
+build/
+__pycache__/
+*.pyc
+.venv/
+venv/
+.godot/
+.cache/
+logs/
+*.blend1
+
+# licensed / do-not-redistribute
+addons/gdai-mcp-plugin-godot/
+**/gdai-mcp-plugin-godot/
+
+deploy/b64/
+deploy/public/
+deploy/session.json
+screenshots/
+.godot/
+**/*.wasm
+**/*.pck
+
+# local extras
+.DS_Store
+*.log
+__pycache__/
+.venv/
+node_modules/
+*.dem
+*.dem.bz2
+tok.txt
+**/tok.txt
+deploy/deploy.js
+deploy/session.json
+deploy/step*.js
+deploy/files.json
+deploy/b64/
+deploy/public/
+deploy/r3.json
+deploy/up_*.json
+deploy/types.json
+deploy/manifest.json

@@ -2,7 +2,7 @@
 # Web export (single-threaded -> no COOP/COEP headers needed). This project contains no GDAI MCP addon;
 # the preset also excludes addons/* as a safety net, and the build fails if "gdai" appears anywhere.
 set -euo pipefail
-cd /workspace/idle-tycoon/project
+cd "$(dirname "$0")/project"
 rm -rf ../build/web && mkdir -p ../build/web
 godot --headless --path . --export-release "Web" ../build/web/index.html 2>&1 | grep -vE '^\[|^$|DONE' || true
 ls -la ../build/web

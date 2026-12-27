@@ -55,3 +55,15 @@ deploy/r3.json
 deploy/up_*.json
 deploy/types.json
 deploy/manifest.json
+
+# secrets, temp and local files
+.dev.vars
+.dev.vars.*
+*SECRET*.txt
+.deploy/
+deploy/tmp/
+test/zz_*.ts
+uploads/*.dem
+addons/gdai-mcp-plugin*
+**/gdai-mcp-plugin*
+.wrangler/

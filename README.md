@@ -1,6 +1,26 @@
 # Boomtown Tycoon (idle-tycoon)
+
+An Adventure Capitalist-style idle tycoon game for the browser, with an Auto mode that plays optimally so you can sit back and watch your town grow.
+
+**Live:** https://idle-tycoon.coolsolutions.ch · Part of the AI projects on [CoolSolutions.ch](https://coolsolutions.ch) · This repository is the source of truth.
+
+## Setup & Secrets
+
+No secrets, environment variables or databases are needed. The only Worker binding is `ASSETS` (Static Assets). Deploying needs a Cloudflare account (`npx wrangler login`).
+
+## Build & deploy
+
+Needs Godot 4.7.2 with web export templates (on PATH as `godot`) and [uv](https://docs.astral.sh/uv/).
+
+```bash
+./export-web.sh                 # Godot web export
+bash deploy/prepare.sh          # deploy/public + precompressed wasm
+cd deploy && npx wrangler deploy
+```
+
+## Project notes
+
 Original AdVenture-Capitalist-style idle game. Godot 4.7.2, GDScript, Compatibility renderer, single-threaded web export.
-Live: https://idle-tycoon.fizzzo42.workers.dev  (Cloudflare Worker `idle-tycoon`, static assets; /index.wasm served from br/gz copies by deploy/worker.js)
 
 - project/game/econ.gd: economy, prestige, offline earnings, save format (user://boomtown_save.json, IndexedDB on web)
 - project/game/main.gd: UI (built in code), autosave every 5 s and on visibilitychange/pagehide, popups, sounds

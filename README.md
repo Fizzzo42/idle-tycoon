@@ -31,3 +31,14 @@ Original AdVenture-Capitalist-style idle game. Godot 4.7.2, GDScript, Compatibil
 Tests: `godot --headless --path project -s tests/econ_test.gd`, `tests/balance_bot.gd` (pacing sim)
 Browser: tools/webtest.py URL PREFIX, tools/webtest2.py URL PREFIX (mid-game save injection + offline popup), tools/web_audio_check.py URL
 Deploy: ./export-web.sh && deploy/prepare.sh -> MCP execute $file:deploy/step1.js -> JWT=.. deploy/upload.sh <bucket hashes> (last -> deploy/r3.json) -> python3 deploy/make_script.py -> MCP execute $file:deploy/deploy.js
+
+## Testing & CI
+
+```bash
+cd ci && npm ci && npx playwright install chromium
+npm test
+```
+
+Requires Godot 4.7 on `PATH` (or set `GODOT`). `npm test` runs static project and Worker checks, compiles every GDScript, runs the headless gameplay tests, exports the web build and smoke-tests it in headless Chromium on desktop and mobile. The Godot engine version is pinned in `ci/install_godot.py` and upgraded manually.
+
+GitHub Actions (`.github/workflows/ci.yml`) runs these checks on every push to `main` and every pull request. No secrets are needed. Dependabot (`.github/dependabot.yml`) checks for updates monthly, groups minor and patch updates into one PR and keeps major updates separate.
